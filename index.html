@@ -19,7 +19,52 @@
     .subtitle { font-size: 0.85rem; letter-spacing: 2px; color: #7A746E; text-transform: uppercase; }
     hr { border: 0; border-top: 1px solid #E2DDD5; margin: 36px auto; width: 60px; }
     .section { margin-bottom: 32px; font-size: 1rem; }
-    .services { font-size: 0.9rem; color: #7A746E; letter-spacing: 0.5px; }
+    .services { 
+      font-size: 0.88rem; 
+      color: #7A746E; 
+      letter-spacing: 0.8px; 
+      line-height: 2.1;
+      margin-bottom: 44px; 
+    }
+    
+    /* ส่วนปุ่มติดต่อ */
+    .contact-title {
+      font-size: 0.75rem;
+      letter-spacing: 2.5px;
+      color: #7A746E;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .contact-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+    .btn {
+      display: block;
+      padding: 13px 20px;
+      border: 1px solid #2C2A29;
+      color: #2C2A29;
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+    }
+    .btn:hover, .btn:active {
+      background-color: #2C2A29;
+      color: #FAF8F5;
+    }
+    .btn-primary {
+      background-color: #2C2A29;
+      color: #FAF8F5;
+    }
+    .btn-primary:hover, .btn-primary:active {
+      background-color: #4A4644;
+      border-color: #4A4644;
+    }
   </style>
 </head>
 <body>
@@ -31,7 +76,16 @@
       <p>รังสรรค์วัตถุดิบคุณภาพด้วยความพิถีพิถัน<br>สำหรับมื้อพิเศษและการจัดเลี้ยงส่วนตัว</p>
     </div>
     <div class="services">
-      Private Chef Table • Bespoke Catering • Artisanal Condiments
+      Private Chef Table • Bespoke Catering<br>
+      Signature Delivery • Artisanal Condiments<br>
+      Culinary Advisory
+    </div>
+
+    <div class="contact-title">Private Inquiries & Reservations</div>
+    <div class="contact-group">
+      <a href="https://lin.ee/q7oN7hR" target="_blank" class="btn btn-primary">Line Official</a>
+      <a href="https://www.instagram.com/blissitaliankitchen" target="_blank" class="btn">Instagram</a>
+      <a href="tel:0914466695" class="btn">Call for Inquiry</a>
     </div>
   </div>
 </body>
