@@ -1,105 +1,485 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bliss | Artisan Kitchen</title>
-  <style>
-    body {
-      font-family: 'Georgia', serif;
-      background-color: #121D2B;
-      color: #F4F1EA;
-      margin: 0;
-      padding: 64px 24px;
-      text-align: center;
-      line-height: 1.8;
-    }
-    .container { max-width: 560px; margin: 0 auto; }
-    h1 { 
-      letter-spacing: 5px; 
-      font-weight: normal; 
-      font-size: 2.3rem; 
-      margin: 0 0 8px 0; 
-      color: #F4F1EA;
-    }
-    .subtitle { 
-      font-size: 0.85rem; 
-      letter-spacing: 3.5px; 
-      color: #A3B1C2; 
-      text-transform: uppercase;
-      margin-bottom: 0;
-    }
-    hr { border: 0; border-top: 1px solid #2A3B52; margin: 36px auto; width: 60px; }
-    .section { margin-bottom: 32px; font-size: 1rem; color: #EAE6DF; }
-    .services { 
-      font-size: 0.88rem; 
-      color: #A3B1C2; 
-      letter-spacing: 0.8px; 
-      line-height: 2.1;
-      margin-bottom: 44px; 
-    }
-    
-    /* ส่วนปุ่มติดต่อ */
-    .contact-title {
-      font-size: 0.75rem;
-      letter-spacing: 2.5px;
-      color: #8E9BAE;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-    }
-    .contact-group {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      max-width: 300px;
-      margin: 0 auto;
-    }
-    .btn {
-      display: block;
-      padding: 13px 20px;
-      border: 1px solid #F4F1EA;
-      color: #F4F1EA;
-      text-decoration: none;
-      font-size: 0.8rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      transition: all 0.3s ease;
-    }
-    .btn:hover, .btn:active {
-      background-color: #F4F1EA;
-      color: #121D2B;
-    }
-    .btn-primary {
-      background-color: #F4F1EA;
-      color: #121D2B;
-    }
-    .btn-primary:hover, .btn-primary:active {
-      background-color: #D8D2C5;
-      border-color: #D8D2C5;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0E1726">
+<title>BLISS Artisan Kitchen · by Chef Piak</title>
+<meta name="description" content="Private Dining at Home · Signature Delivery · Culinary Advisory — ครัว Artisan โดยเชฟเปี๊ยก Est. 2007, Bangkok">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Mali:ital,wght@0,400;0,500;1,400&family=Noto+Serif+Thai:wght@400;600&family=Sarabun:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#0E1726; --paper-2:#16233A; --card:#131F33;
+  --ink:#EFE6D4; --ink-soft:#A8B2C3; --line:#2B3A55;
+  --clay:#C9AE7A; --olive:#9DB3A0;
+  --display:'Fraunces','Noto Serif Thai',serif;
+  --body:'Sarabun',sans-serif;
+  --note:'Mali',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body);font-size:17px;line-height:1.75;color:var(--ink);
+  background-color:var(--paper);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .85 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+a{color:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px}
+
+/* ---------- header ---------- */
+header.site{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:10}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:12px;flex-wrap:wrap}
+.brand{text-decoration:none;line-height:1.1}
+.brand b{font-family:var(--display);font-size:26px;letter-spacing:.14em;font-weight:600}
+.brand small{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}
+nav{display:flex;gap:4px 18px;flex-wrap:wrap;font-size:14px}
+nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;color:var(--ink-soft)}
+nav a:hover{color:var(--clay)}
+nav a.on{color:var(--ink);border-bottom-color:var(--clay)}
+
+/* ---------- common ---------- */
+.page[hidden]{display:none}
+.page{padding:44px 0 70px}
+.eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--clay);margin-bottom:10px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.2}
+h1{font-size:clamp(34px,7vw,56px);margin-bottom:14px}
+h2{font-size:26px;margin:44px 0 6px}
+h3{font-size:20px}
+.th{margin-bottom:4px}
+.en{font-style:italic;font-weight:300;color:var(--ink-soft);font-size:15.5px;margin-bottom:14px}
+.lead{font-size:19px}
+.rule{border:0;border-top:1.5px dashed var(--line);margin:40px 0}
+.btn{display:inline-block;background:var(--clay);color:var(--card);text-decoration:none;padding:12px 24px;border:2px solid var(--clay);font-size:15px;letter-spacing:.04em;transition:.2s}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--card)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+
+/* ---------- photo slots ---------- */
+.photo{width:100%;aspect-ratio:4/3;background:var(--paper-2) center/cover no-repeat;border:1px solid var(--line);position:relative;margin:26px 0}
+.photo.wide{aspect-ratio:16/9}
+.photo.empty{border-style:dashed;border-color:var(--line)}
+.photo.empty::after{content:attr(data-label);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:14px;color:var(--ink-soft);font-style:italic}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.strip .photo{margin:0;aspect-ratio:1/1}
+
+/* ---------- chef note ---------- */
+.note{font-family:var(--note);background:var(--card);border:1.5px solid var(--clay);padding:22px 26px;margin:34px 0;transform:rotate(-.6deg);box-shadow:5px 5px 0 var(--line)}
+.note p{font-size:20px;line-height:1.6}
+.note .en{font-family:var(--note);font-size:14px;margin:6px 0 0}
+.note cite{display:block;margin-top:10px;font-size:14px;color:var(--clay);font-style:normal}
+
+/* ---------- stamp ---------- */
+.stamp{width:104px;height:104px;border:2px dashed var(--clay);border-radius:50%;color:var(--clay);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-9deg);font-size:11px;letter-spacing:.2em;text-transform:uppercase;line-height:1.5}
+.stamp b{font-family:var(--display);font-size:20px;letter-spacing:.04em}
+.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+
+/* ---------- tickets (kitchen dockets) ---------- */
+.tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:20px}
+.ticket{background:var(--card);border:1.5px dashed var(--ink-soft);padding:20px 20px 18px;text-decoration:none;display:block;position:relative;transition:.2s}
+a.ticket:hover{transform:translateY(-3px);border-color:var(--clay)}
+.ticket .no{font-family:var(--note);font-size:13px;color:var(--clay);display:block;margin-bottom:6px}
+.ticket h3{margin-bottom:4px}
+.ticket .th{font-size:15.5px}
+.ticket .en{font-size:14px;margin-bottom:0}
+.ticket .go{display:block;margin-top:12px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay)}
+.tag{display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--olive);color:var(--olive);padding:1px 8px;margin-left:6px;vertical-align:middle}
+.chili{color:var(--clay);margin-left:4px}
+
+/* ---------- timeline ---------- */
+ol.night{list-style:none;margin:22px 0 0;border-left:1px solid var(--clay);padding-left:0}
+ol.night li{position:relative;padding:0 0 26px 28px}
+ol.night li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--clay);border:2px solid var(--paper)}
+ol.night b{font-family:var(--display);font-size:18px;display:block}
+
+/* ---------- lists ---------- */
+ul.dots{list-style:none;margin:10px 0 4px}
+ul.dots li{padding:3px 0 3px 22px;position:relative}
+ul.dots li::before{content:"–";position:absolute;left:4px;color:var(--clay)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px}
+
+footer{border-top:1px solid var(--line);padding:26px 0 40px;text-align:center;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}
+
+@media (max-width:560px){
+  body{font-size:16px}
+  .stamp{display:none}
+  .strip{gap:8px}
+}
+</style>
 </head>
 <body>
-  <div class="container">
-    <h1>Bliss</h1>
-    <div class="subtitle">Artisan Kitchen</div>
-    <hr>
-    <div class="section">
-      <p>รังสรรค์วัตถุดิบคุณภาพด้วยความพิถีพิถัน<br>สำหรับมื้อพิเศษและการจัดเลี้ยงส่วนตัว</p>
-    </div>
-    <div class="services">
-      Private Chef Table • Bespoke Catering<br>
-      Signature Delivery • Artisanal Condiments<br>
-      Culinary Advisory
-    </div>
 
-    <div class="contact-title">Private Inquiries & Reservations</div>
-    <div class="contact-group">
-      <a href="https://lin.ee/TlC40g7N" target="_blank" class="btn btn-primary">Line Official</a>
-      <a href="https://www.instagram.com/blissitaliankitchen" target="_blank" class="btn">Instagram</a>
-      <a href="https://www.facebook.com/share/1FqzVbToW6/?mibextid=wwXIfr" target="_blank" class="btn">Facebook</a>
-      <a href="tel:0914466695" class="btn">Call for Inquiry</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#home"><b>BLISS</b><small>Artisan Kitchen · by Chef Piak</small></a>
+    <nav>
+      <a href="#home">หน้าแรก</a>
+      <a href="#private-dining">Private Dining</a>
+      <a href="#delivery">Delivery</a>
+      <a href="#advisory">Advisory</a>
+      <a href="#condiments">Condiments</a>
+      <a href="#about">เรื่องเชฟ</a>
+      <a href="#contact">จองคิว</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ HOME ============ -->
+<section class="page" id="page-home">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Artisan Kitchen · Bangkok</div>
+      <h1>BLISS</h1>
+      <p class="th lead">รังสรรค์วัตถุดิบคุณภาพด้วยความพิถีพิถัน สำหรับมื้อพิเศษและการจัดเลี้ยงส่วนตัว</p>
+      <p class="en">Quality ingredients, crafted with care, for special meals and private gatherings.</p>
+      <p class="th" style="margin-top:10px">30 ปีในครัว · ทุกจานทำด้วยมือเชฟ ทุกครั้ง</p>
+      <p class="en">Thirty years in the kitchen. Every dish, made by hand.</p>
+    </div>
+    <div class="stamp"><span>Est.</span><b>2007</b><span>Bangkok</span></div>
+  </div>
+
+  <div class="photo wide" data-img="images/hero.jpg" data-label="ใส่รูปหลักที่นี่ · Add your hero photo → images/hero.jpg"></div>
+
+  <div class="btns">
+    <a class="btn" href="#private-dining">ดูบริการ · Our services</a>
+    <a class="btn ghost" href="https://lin.ee/TlC40g7N" target="_blank">ทักหาเชฟทาง LINE</a>
+  </div>
+
+  <div class="note">
+    <p>อาหารที่ดูเรียบง่าย มักต้องใช้ความใส่ใจมากที่สุด</p>
+    <p class="en">The simplest-looking food often asks for the most care.</p>
+    <cite>— เชฟเปี๊ยก</cite>
+  </div>
+
+  <h2>สิ่งที่เรามีให้ · What we offer</h2>
+  <div class="tickets">
+    <a class="ticket" href="#private-dining">
+      <span class="no">No. 1</span>
+      <h3>Private Dining at Home</h3>
+      <p class="th">เชฟมาปรุงที่บ้านคุณ สำหรับแขก 6–15 ท่านขึ้นไป</p>
+      <p class="en">The chef cooks at your home, for 6–15 guests and more.</p>
+      <span class="go">เปิดอ่าน →</span>
+    </a>
+    <a class="ticket" href="#delivery">
+      <span class="no">No. 2</span>
+      <h3>Signature Delivery</h3>
+      <p class="th">เมนูคัดสรรจากครัวเชฟ ทำสดใหม่ เปิดรับเป็นรอบ</p>
+      <p class="en">A small menu from the chef's kitchen, cooked fresh, in rounds.</p>
+      <span class="go">ดูเมนู →</span>
+    </a>
+    <a class="ticket" href="#advisory">
+      <span class="no">No. 3</span>
+      <h3>Culinary Advisory</h3>
+      <p class="th">ที่ปรึกษาเมนู ครัว และแบรนด์อาหาร</p>
+      <p class="en">Menu, kitchen and food-brand direction from a working chef.</p>
+      <span class="go">เปิดอ่าน →</span>
+    </a>
+    <a class="ticket" href="#condiments">
+      <span class="no">No. 4</span>
+      <h3>Artisanal Condiments</h3>
+      <p class="th">ซอสและเครื่องปรุงแบบ Artisan จากครัวเชฟ</p>
+      <p class="en">Artisan sauces and condiments from the chef's kitchen.</p>
+      <span class="go">เปิดอ่าน →</span>
+    </a>
+  </div>
+
+  <hr class="rule">
+  <div class="eyebrow">จากครัวของเรา · From our kitchen</div>
+  <div class="strip">
+    <div class="photo" data-img="images/soup.jpg" data-label="ซุป · soup.jpg"></div>
+    <div class="photo" data-img="images/pasta.jpg" data-label="พาสต้า · pasta.jpg"></div>
+    <div class="photo" data-img="images/dining.jpg" data-label="โต๊ะ · dining.jpg"></div>
+  </div>
+</section>
+
+<!-- ============ PRIVATE DINING ============ -->
+<section class="page" id="page-private-dining" hidden>
+  <div class="eyebrow">No. 1 · Private Dining at Home</div>
+  <h1>ค่ำคืนที่เจ้าบ้านได้นั่งโต๊ะเดียวกับแขก</h1>
+  <p class="en lead">An evening where the host finally gets to sit at the table.</p>
+
+  <p class="th">ค่ำคืนที่ดีไม่ได้เริ่มตอนจานแรกออกจากครัว แต่เริ่มตั้งแต่เราฟังว่าคุณอยากให้คืนนั้นเป็นอย่างไร คุณบอกว่าเป็นโอกาสอะไร ใครจะมานั่งโต๊ะ และอะไรที่พวกเขาชอบ ที่เหลือเป็นหน้าที่ของครัวเรา ตั้งแต่วัตถุดิบจนถึงเก็บครัวให้เรียบร้อย</p>
+  <p class="en">A good evening doesn't begin when the first plate leaves the kitchen. It begins when we listen to how you'd like the night to feel: the occasion, who will sit at your table, and what they love. The rest is our kitchen's job, from the ingredients to leaving your kitchen as we found it.</p>
+
+  <div class="photo wide" data-img="images/dining.jpg" data-label="ใส่รูปบรรยากาศงาน Private Dining · images/dining.jpg"></div>
+
+  <h2>ค่ำคืนหนึ่ง เล่าเป็นช่วงๆ</h2>
+  <p class="en">One evening, told in moments (an example of how it unfolds)</p>
+  <ol class="night">
+    <li><b>ก่อนวันงาน · Before the day</b><span class="th">เราคุยกัน เรื่องโอกาส แขก และอาหารที่ไม่ทาน แล้วเชฟออกแบบเมนู 4–6 คอร์สให้ตรงกับงานของคุณ</span><br><span class="en">We talk through the occasion, guests and dietary needs, then the chef designs a 4–6 course menu around your event.</span></li>
+    <li><b>เช้าวันงาน · That morning</b><span class="th">เลือกวัตถุดิบสดด้วยตัวเชฟเอง</span><br><span class="en">The chef selects the fresh ingredients himself.</span></li>
+    <li><b>ก่อนแขกมา · Before guests arrive</b><span class="th">ทีมมาถึง จัดครัว และกลิ่นแรกของค่ำคืนเริ่มลอยออกมา</span><br><span class="en">The team arrives, sets up the kitchen, and the first aromas of the evening begin to drift out.</span></li>
+    <li><b>ระหว่างมื้อ · During the meal</b><span class="th">จานออกทีละคอร์ส ตามจังหวะของโต๊ะ ปรุงสดทุกจาน</span><br><span class="en">Courses arrive at the pace of your table, every plate cooked fresh.</span></li>
+    <li><b>หลังมื้อ · Afterwards</b><span class="th">ทีมเก็บครัวจนเรียบร้อย คุณไม่ต้องทำอะไรเลย</span><br><span class="en">The team cleans up completely. You lift a finger for nothing.</span></li>
+  </ol>
+
+  <hr class="rule">
+  <div class="cols">
+    <div>
+      <h3>เรารับผิดชอบให้ · We take care of</h3>
+      <ul class="dots">
+        <li>วัตถุดิบและการปรุงสด · Ingredients and fresh cooking</li>
+        <li>การเสิร์ฟ · Service</li>
+        <li>การเก็บครัว · Clean-up</li>
+      </ul>
+      <p class="th" style="margin-top:10px">สำหรับแขก 6–15 ท่าน หรือมากกว่านั้นหากสถานที่และอุปกรณ์พร้อม</p>
+      <p class="en">For 6–15 guests, or more where venue and equipment allow.</p>
+      <p class="th" style="margin-top:10px"><b>งานใหญ่ ถึงราว 50 ท่าน</b> เรียกว่า Bespoke Catering ทักมาคุยรายละเอียดกับเชฟได้เลย</p>
+      <p class="en"><b>Larger gatherings, up to about 50 guests,</b> are our Bespoke Catering. Message the chef to talk it through.</p>
+    </div>
+    <div>
+      <h3>บอกเราสั้นๆ · Tell us briefly</h3>
+      <ul class="dots">
+        <li>วันที่ และจำนวนแขก · Date and number of guests</li>
+        <li>โอกาสของงาน · The occasion</li>
+        <li>อาหารที่แขกแพ้หรือไม่ทาน · Allergies and dislikes</li>
+        <li>สถานที่ และอุปกรณ์ครัว · Venue and kitchen equipment</li>
+      </ul>
     </div>
   </div>
+
+  <div class="btns">
+    <a class="btn" href="https://lin.ee/TlC40g7N" target="_blank">เล่าโอกาสของคุณให้เชฟฟัง · Tell the chef about your evening</a>
+  </div>
+</section>
+
+<!-- ============ DELIVERY ============ -->
+<section class="page" id="page-delivery" hidden>
+  <div class="eyebrow">No. 2 · Signature Delivery</div>
+  <h1>ครัวของเชฟ ส่งถึงประตูบ้าน</h1>
+  <p class="en lead">The chef's own kitchen, delivered to your door.</p>
+
+  <p class="th">เมนูมีไม่มาก เพราะทุกจานต้องเลือกมาด้วยเหตุผล ทำสดใหม่ และเปิดรับเป็นรอบ ติดตามรอบสั่งได้ทาง LINE OA</p>
+  <p class="en">The menu is small because every dish has to earn its place. Cooked fresh, offered in rounds. Follow LINE OA for the next ordering round.</p>
+
+  <div class="photo wide" data-img="images/pasta.jpg" data-label="ใส่รูปเมนู Delivery · images/pasta.jpg"></div>
+
+  <h2>เมนูปัจจุบัน · Current menu</h2>
+  <div class="tickets">
+    <div class="ticket">
+      <span class="no">01</span>
+      <h3>ซุปเห็ดทรัฟเฟิล<span class="tag">Chef's pick</span></h3>
+      <p class="en" style="margin-bottom:6px">Black Truffle Mushroom Cappuccino</p>
+      <p class="th">ซุปเห็ดเนื้อครีมเข้มข้น Black Truffle ขูดสด พร้อม Butter Croissant</p>
+    </div>
+    <div class="ticket">
+      <span class="no">02</span>
+      <h3>สปาเก็ตตี้ ไส้กรอกอิตาเลียน<span class="chili">🌶️</span></h3>
+      <p class="en" style="margin-bottom:6px">Italian Sausage &amp; Mushroom</p>
+      <p class="th">Smoked Bacon เห็ดสด กระเทียม น้ำมันพริก</p>
+    </div>
+    <div class="ticket">
+      <span class="no">03</span>
+      <h3>สปาเก็ตตี้ คาร์โบนาร่า</h3>
+      <p class="en" style="margin-bottom:6px">Carbonara, Roman style</p>
+      <p class="th">Smoked Bacon ไข่แดงสด Fresh Cream และ Parmesan</p>
+    </div>
+    <div class="ticket">
+      <span class="no">04</span>
+      <h3>ชิฟเฟรี ริกาตี พอร์ชินี</h3>
+      <p class="en" style="margin-bottom:6px">Chifferi Rigati, Porcini</p>
+      <p class="th">ซอสครีมเห็ด Porcini กับ Italian Sausage ย่างไฟ</p>
+    </div>
+    <div class="ticket">
+      <span class="no">05</span>
+      <h3>สปาเก็ตตี้ โบโลเนส วากิว<span class="tag">Chef's pick</span></h3>
+      <p class="en" style="margin-bottom:6px">Wagyu Bolognese</p>
+      <p class="th">Wagyu เคี่ยวช้าในซอส Red Wine</p>
+    </div>
+    <div class="ticket">
+      <span class="no">06</span>
+      <h3>สปาเก็ตตี้ กุ้งล็อบสเตอร์บิสก์</h3>
+      <p class="en" style="margin-bottom:6px">Andaman Shrimp &amp; Lobster Bisque</p>
+      <p class="th">กุ้งอันดามันในซอส Lobster Bisque และใบโหระพา</p>
+    </div>
+    <div class="ticket">
+      <span class="no">07</span>
+      <h3>สปาเก็ตตี้ กุ้งไวน์ขาว<span class="chili">🌶️</span></h3>
+      <p class="en" style="margin-bottom:6px">Andaman Shrimp, White Wine</p>
+      <p class="th">กุ้งอันดามัน มะเขือเทศ Sun-Dried ซอสไวน์ขาว</p>
+    </div>
+    <div class="ticket">
+      <span class="no">08</span>
+      <h3>สปาเก็ตตี้ อมาตริเชียนา</h3>
+      <p class="en" style="margin-bottom:6px">Amatriciana</p>
+      <p class="th">Smoked Bacon หัวหอม ซอสมะเขือเทศ Basil</p>
+    </div>
+  </div>
+  <p class="th" style="margin-top:18px">🌶️ = เผ็ด · เมนูเปลี่ยนตามรอบ ราคาและรอบสั่งสอบถามทาง LINE OA</p>
+  <p class="en">🌶️ = spicy · The menu changes by round. Prices and ordering rounds on LINE OA.</p>
+
+  <div class="btns">
+    <a class="btn" href="https://lin.ee/TlC40g7N" target="_blank">สั่งผ่าน LINE OA · Order on LINE</a>
+  </div>
+</section>
+
+<!-- ============ ADVISORY ============ -->
+<section class="page" id="page-advisory" hidden>
+  <div class="eyebrow">No. 3 · Culinary Advisory</div>
+  <h1>มุมมองของเชฟตัวจริง สำหรับครัวของคุณ</h1>
+  <p class="en lead">A working chef's perspective, for your kitchen.</p>
+
+  <p class="th">สำหรับร้านอาหาร ครัวเดลิเวอรี และแบรนด์อาหารที่อยากให้อาหารมีทิศทางชัด ทำได้จริงในครัว และสม่ำเสมอ เชฟเปี๊ยกนำประสบการณ์ 30 ปีมานั่งคุยกับคุณ</p>
+  <p class="en">For restaurants, delivery kitchens and food brands that want food with a clear direction, workable in a real kitchen, and consistent. Chef Piak brings 30 years of experience to the table.</p>
+
+  <div class="tickets">
+    <div class="ticket">
+      <span class="no">เมนู · Menu</span>
+      <h3>ออกแบบเมนู</h3>
+      <p class="th">เมนูเรียบง่าย เน้นวัตถุดิบ ทำได้จริงในครัวขนาดเล็ก</p>
+      <p class="en">Simple, ingredient-led dishes that work in a small kitchen.</p>
+    </div>
+    <div class="ticket">
+      <span class="no">ครัว · Kitchen</span>
+      <h3>วางมาตรฐานครัว</h3>
+      <p class="th">ขั้นตอนการทำงาน สุขอนามัย และรสชาติที่สม่ำเสมอ</p>
+      <p class="en">Workflow, hygiene and consistency of flavour.</p>
+    </div>
+    <div class="ticket">
+      <span class="no">แบรนด์ · Brand</span>
+      <h3>ทิศทางแบรนด์อาหาร</h3>
+      <p class="th">เล่าเรื่องอาหารให้ตรงกับตัวตนของคุณ</p>
+      <p class="en">Telling your food story in a way that is truly yours.</p>
+    </div>
+  </div>
+
+  <h2>เริ่มอย่างไร · How to begin</h2>
+  <p class="th">ทักมาเล่าสั้นๆ ว่าธุรกิจของคุณอยู่ตรงไหน และอยากไปถึงอะไร เชฟจะตอบกลับพร้อมแนวทางที่เหมาะสม</p>
+  <p class="en">Send a short note on where your business is and where you'd like it to go. The chef will reply with a suitable approach.</p>
+  <div class="btns">
+    <a class="btn" href="https://lin.ee/TlC40g7N" target="_blank">ปรึกษาเชฟ · Talk to the chef</a>
+  </div>
+</section>
+
+<!-- ============ CONDIMENTS ============ -->
+<section class="page" id="page-condiments" hidden>
+  <div class="eyebrow">No. 4 · Artisanal Condiments</div>
+  <h1>รสชาติจากครัวเชฟ ที่วางไว้ที่โต๊ะของคุณ</h1>
+  <p class="en lead">The chef's kitchen, kept in a jar on your table.</p>
+
+  <p class="th">ซอสและเครื่องปรุงแบบ Artisan ที่เชฟทำเอง ด้วยวัตถุดิบดีและเวลาที่เพียงพอ เพื่อให้รสชาติจากครัว Bliss ไปอยู่ที่บ้านคุณได้ทุกวัน</p>
+  <p class="en">Artisan sauces and condiments made by the chef, with good ingredients and the time they need, so the flavour of the Bliss kitchen can live in your home every day.</p>
+
+  <div class="photo wide" data-img="images/condiments.jpg" data-label="ใส่รูปผลิตภัณฑ์ซอส/เครื่องปรุง · images/condiments.jpg"></div>
+
+  <p class="th">รายการผลิตภัณฑ์และรอบวางจำหน่าย สอบถามเชฟได้ทาง LINE OA</p>
+  <p class="en">Product list and availability: ask the chef on LINE OA.</p>
+
+  <div class="btns">
+    <a class="btn" href="https://lin.ee/TlC40g7N" target="_blank">สอบถามผ่าน LINE OA · Ask on LINE</a>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="page" id="page-about" hidden>
+  <div class="eyebrow">About · เชฟเปี๊ยก</div>
+  <h1>ไม่มีทางลัดในครัวที่ดี</h1>
+  <p class="en lead">There are no shortcuts in a good kitchen.</p>
+
+  <p class="th">เชฟเปี๊ยกทำอาหารมามากกว่า 30 ปี และเปิดครัว Bliss ในกรุงเทพฯ ตั้งแต่ปี 2007 ลงมือปรุงเองทุกจาน ด้วยความเชื่อว่าอาหารที่ดีเริ่มจากความจริงใจ</p>
+  <p class="en">Chef Piak has cooked for more than 30 years and opened Bliss in Bangkok in 2007. He cooks every dish himself, believing good food begins with sincerity.</p>
+
+  <div class="photo wide" data-img="images/chef.jpg" data-label="ใส่รูปเชฟเปี๊ยกในครัว · images/chef.jpg"></div>
+
+  <h2>สามเสาของครัวนี้ · Three pillars</h2>
+  <div class="tickets">
+    <div class="ticket">
+      <span class="no">Science</span>
+      <h3>ความสะอาดและความแม่นยำ</h3>
+      <p class="th">สุขอนามัยมาก่อนเสมอ ทำให้ซ้ำได้ทุกครั้ง</p>
+      <p class="en">Hygiene first, repeatable every single time.</p>
+    </div>
+    <div class="ticket">
+      <span class="no">Art</span>
+      <h3>ความประณีตบนจานเรียบๆ</h3>
+      <p class="th">เรียบง่ายแต่มีรายละเอียด</p>
+      <p class="en">Simple on the plate, careful in the detail.</p>
+    </div>
+    <div class="ticket">
+      <span class="no">Imagination</span>
+      <h3>เมนูใหม่ที่ยังเคารพวัตถุดิบ</h3>
+      <p class="th">คิดใหม่ได้ แต่วัตถุดิบต้องเป็นพระเอก</p>
+      <p class="en">Always inventing, with the ingredient as the hero.</p>
+    </div>
+  </div>
+
+  <h2>ความเป็นมา · Our story</h2>
+  <ul class="dots">
+    <li><span class="th">2007 · เปิดครัว Bliss ในกรุงเทพฯ</span> <span class="en">Bliss opens in Bangkok</span></li>
+    <li><span class="th">กว่า 18 ปีในย่านธุรกิจใจกลางเมือง ลูกค้าส่วนใหญ่มาจากความเชื่อถือและการบอกต่อ</span> <span class="en">Over 18 years in the business district, most clients arriving through trust and word of mouth</span></li>
+    <li><span class="th">วันนี้ · Private Dining, Signature Delivery, Culinary Advisory</span></li>
+  </ul>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="page" id="page-contact" hidden>
+  <div class="eyebrow">Reservations · จองคิว</div>
+  <h1>ทักมาคุยกันก่อน</h1>
+  <p class="en lead">Start with a conversation.</p>
+
+  <p class="th">ช่องทางหลักคือ LINE OA เล่าโอกาสหรือโจทย์ของคุณสั้นๆ เชฟและทีมจะตอบกลับโดยเร็วที่สุด</p>
+  <p class="en">LINE OA is our main channel. Tell us about your occasion or your question, and the chef and team will reply as soon as possible.</p>
+
+  <div class="btns">
+    <a class="btn" href="https://lin.ee/TlC40g7N" target="_blank">LINE OA · จองและสอบถาม</a>
+    <a class="btn ghost" href="https://www.instagram.com/blissitaliankitchen" target="_blank">Instagram · @blissitaliankitchen</a>
+    <a class="btn ghost" href="https://www.facebook.com/share/1FqzVbToW6/?mibextid=wwXIfr" target="_blank">Facebook</a>
+    <a class="btn ghost" href="tel:0914466695">โทรสอบถาม · Call</a>
+  </div>
+
+  <hr class="rule">
+  <div class="cols">
+    <div>
+      <h3>ถ้าสนใจ Private Dining</h3>
+      <p class="en">If you're interested in Private Dining</p>
+      <ul class="dots"><li>วันที่ จำนวนแขก โอกาส และสถานที่</li><li>Date, guests, occasion and venue</li></ul>
+    </div>
+    <div>
+      <h3>ถ้าสนใจ Delivery</h3>
+      <p class="en">If you're interested in Delivery</p>
+      <ul class="dots"><li>เมนูที่สนใจ และที่อยู่จัดส่ง</li><li>Dishes you like and your address</li></ul>
+    </div>
+    <div>
+      <h3>ถ้าสนใจ Advisory</h3>
+      <p class="en">If you're interested in Advisory</p>
+      <ul class="dots"><li>โจทย์ของธุรกิจโดยสังเขป</li><li>A short note on your business</li></ul>
+    </div>
+  </div>
+  <p class="th" style="margin-top:26px">พื้นที่ให้บริการ: กรุงเทพมหานคร</p>
+  <p class="en">Service area: Bangkok</p>
+</section>
+
+</main>
+
+<footer>BLISS Artisan Kitchen · by Chef Piak · Est. 2007</footer>
+
+<script>
+// ---- simple page router: #home, #private-dining, #delivery, #advisory, #condiments, #about, #contact
+var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+var links = Array.prototype.slice.call(document.querySelectorAll('nav a'));
+function route(){
+  var id = (location.hash || '#home').slice(1);
+  var target = document.getElementById('page-' + id) || document.getElementById('page-home');
+  pages.forEach(function(p){ p.hidden = (p !== target); });
+  var current = '#' + target.id.replace('page-','');
+  links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === current); });
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', route);
+route();
+
+// ---- photo slots: show the image if it exists in /images, otherwise a friendly placeholder
+document.querySelectorAll('.photo').forEach(function(slot){
+  var src = slot.getAttribute('data-img');
+  var img = new Image();
+  img.onload = function(){ slot.style.backgroundImage = 'url(' + src + ')'; };
+  img.onerror = function(){ slot.classList.add('empty'); };
+  img.src = src;
+});
+</script>
 </body>
 </html>
