@@ -516,13 +516,32 @@ window.addEventListener('hashchange', function(){ showPage(location.hash); });
 window.addEventListener('popstate', function(){ showPage(location.hash); });
 showPage(location.hash);
 
-// ---- photo slots: show the image if it exists in /images, otherwise a friendly placeholder
+// ---- smart photo loader: supports .jpg, .JPG, .jpg.JPG, and .jpeg automatically
 document.querySelectorAll('.photo').forEach(function(slot){
-  var src = slot.getAttribute('data-img');
-  var img = new Image();
-  img.onload = function(){ slot.style.backgroundImage = 'url(' + src + ')'; };
-  img.onerror = function(){ slot.classList.add('empty'); };
-  img.src = src;
+  var baseSrc = slot.getAttribute('data-img').replace(/\.jpg$/i, '');
+  var candidates = [
+    baseSrc + '.jpg',
+    baseSrc + '.JPG',
+    baseSrc + '.jpg.JPG',
+    baseSrc + '.jpg.jpg',
+    baseSrc + '.jpeg',
+    baseSrc + '.JPEG'
+  ];
+  var index = 0;
+
+  function tryLoad(){
+    if (index >= candidates.length) {
+      slot.classList.add('empty');
+      return;
+    }
+    var src = candidates[index++];
+    var img = new Image();
+    img.onload = function(){ slot.style.backgroundImage = 'url("' + src + '")'; };
+    img.onerror = tryLoad;
+    img.src = src;
+  }
+
+  tryLoad();
 });
 </script>
 </body>
