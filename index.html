@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0E1726">
 <title>BLISS Artisan Kitchen · by Chef Piak</title>
-<meta name="description" content="Private Dining at Home · Signature Delivery · Culinary Advisory — ครัว Artisan โดยเชฟเปี๊ยก Est. 2007, Bangkok">
+<meta name="description" content="Private Dining at Home · Signature Delivery · B2B Culinary Supply · Culinary Advisory — ครัว Artisan โดยเชฟเปี๊ยก Est. 2007, Bangkok">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Noto+Serif+Thai:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .brand{text-decoration:none;line-height:1.15}
 .brand b{font-family:var(--display);font-size:28px;letter-spacing:.16em;font-weight:600}
 .brand small{display:block;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft);margin-top:2px}
-nav{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;letter-spacing:.04em}
+nav{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:14px;letter-spacing:.04em}
 nav a{text-decoration:none;padding:8px 2px;border-bottom:1.5px solid transparent;color:var(--ink-soft);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:.2s}
 nav a:hover{color:var(--clay)}
 nav a.on{color:var(--ink);border-bottom-color:var(--clay)}
@@ -56,13 +56,15 @@ h3{font-size:21px}
 .btn.ghost:hover{border-color:var(--clay);color:var(--clay);background:transparent}
 .btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
 
-/* ---------- photo slots ---------- */
+/* ---------- photo slots & galleries ---------- */
 .photo{width:100%;aspect-ratio:4/3;background:var(--paper-2) center/cover no-repeat;border:1px solid var(--line);position:relative;margin:28px 0}
 .photo.wide{aspect-ratio:16/9}
 .photo.empty{border-style:dashed;border-color:var(--line)}
 .photo.empty::after{content:attr(data-label);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:13.5px;color:var(--ink-soft);font-style:italic}
 .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .strip .photo{margin:0;aspect-ratio:1/1}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.gallery-grid .photo{margin:0;aspect-ratio:4/3}
 
 /* ---------- chef philosophy quote ---------- */
 .note{background:var(--card);border-left:2px solid var(--clay);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 30px;margin:38px 0}
@@ -76,7 +78,7 @@ h3{font-size:21px}
 .stamp b{font-family:var(--display);font-size:21px;font-weight:500;letter-spacing:.06em}
 .hero{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
 
-/* ---------- service & menu cards ---------- */
+/* ---------- service & detail cards ---------- */
 .tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:22px}
 .ticket{background:var(--card);border:1px solid var(--line);padding:24px 22px;text-decoration:none;display:block;position:relative;transition:.25s}
 a.ticket:hover{transform:translateY(-2px);border-color:var(--clay)}
@@ -85,8 +87,6 @@ a.ticket:hover{transform:translateY(-2px);border-color:var(--clay)}
 .ticket .th{font-size:15px}
 .ticket .en{font-size:15.5px;margin-bottom:0}
 .ticket .go{display:block;margin-top:16px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--clay)}
-.tag{display:inline-block;font-family:var(--body);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--olive);color:var(--olive);padding:1px 8px;margin-left:8px;vertical-align:middle}
-.chili{color:var(--clay);margin-left:6px;font-size:14px}
 
 /* ---------- timeline ---------- */
 ol.night{list-style:none;margin:24px 0 0;border-left:1px solid var(--line);padding-left:0}
@@ -106,6 +106,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;text-align:center;fo
   body{font-size:15.5px}
   .stamp{display:none}
   .strip{gap:10px}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);gap:10px}
   .note{padding:20px 22px}
 }
 </style>
@@ -119,6 +120,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;text-align:center;fo
       <a href="#home" data-route="#home">Home</a>
       <a href="#private-dining" data-route="#private-dining">Private Dining</a>
       <a href="#delivery" data-route="#delivery">Delivery</a>
+      <a href="#supply" data-route="#supply">Supply</a>
       <a href="#advisory" data-route="#advisory">Advisory</a>
       <a href="#about" data-route="#about">Chef</a>
       <a href="#contact" data-route="#contact">Reservations</a>
@@ -153,7 +155,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;text-align:center;fo
     <span class="label">Chef's Philosophy</span>
     <p>“ความบริสุทธิ์ของวัตถุดิบ ความสะอาด และความใส่ใจในทุกขั้นตอน คือรากฐานสำคัญของความปลอดภัยต่อสุขภาพ และเป็นหัวใจหลักที่ครัวเรายึดถือเสมอ”</p>
     <p class="en">“Purity of ingredients, uncompromising cleanliness, and meticulous care are the foundation of your well-being—and the heart of everything we craft.”</p>
-    <cite>— เชฟเปี๊ยก สง่า จันทร์จวง</cite>
+    <cite>— เชฟเปี๊ยก สง่า จันท์รัตนะเมธากร</cite>
   </div>
 
   <h2>บริการของเรา · Our Services</h2>
@@ -170,10 +172,17 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;text-align:center;fo
       <h3>Signature Delivery</h3>
       <p class="th">เมนูคัดสรรจากครัวเชฟ ปรุงสดใหม่ตามรอบการเปิดรับจอง</p>
       <p class="en">Curated dishes from the chef's kitchen, freshly prepared in scheduled rounds.</p>
-      <span class="go">รายการเมนู →</span>
+      <span class="go">ดูรายละเอียด →</span>
+    </a>
+    <a class="ticket" href="#supply" data-route="#supply">
+      <span class="no">03 · Culinary Supply</span>
+      <h3>Ready-to-Cook for Wine Bars &amp; Cafés</h3>
+      <p class="th">อาหารปรุงสำเร็จระดับเชฟ สำหรับร้านไวน์และคาเฟ่ที่ไม่มีเชฟประจำร้าน</p>
+      <p class="en">Chef-crafted ready-to-cook dishes for wine bars and cafés without a full-time chef.</p>
+      <span class="go">ดูรายละเอียด →</span>
     </a>
     <a class="ticket" href="#advisory" data-route="#advisory">
-      <span class="no">03 · Advisory</span>
+      <span class="no">04 · Advisory</span>
       <h3>Culinary Advisory</h3>
       <p class="th">บริการที่ปรึกษาด้านการพัฒนาเมนู มาตรฐานครัว และทิศทางแบรนด์อาหาร</p>
       <p class="en">Menu development, kitchen standards, and culinary brand direction.</p>
@@ -247,73 +256,71 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;text-align:center;fo
   <h1>มาตรฐานครัวเชฟ ส่งตรงถึงที่พักของท่าน</h1>
   <p class="en lead">From the chef's kitchen, delivered directly to your residence.</p>
 
-  <p class="th">เราคัดสรรรายการอาหารจำนวนจำกัดเพื่อให้สามารถควบคุมคุณภาพและปรุงสดใหม่ได้ทุกจาน โดยเปิดรับคำสั่งซื้อเป็นรอบ ท่านสามารถติดตามรอบการเปิดจองได้ทาง LINE Official</p>
-  <p class="en">Our menu is intentionally focused so every dish can be prepared fresh to order. Available in scheduled rounds announced via LINE Official.</p>
+  <p class="th">เราคัดสรรรายการอาหารจำนวนจำกัดเพื่อให้สามารถควบคุมคุณภาพและปรุงสดใหม่ได้ทุกจาน โดยเปิดรับคำสั่งซื้อเป็นรอบ ท่านสามารถติดตามรอบการเปิดจองและรายการอาหารประจำรอบได้ทาง LINE Official</p>
+  <p class="en">Our offerings are intentionally focused so every dish can be prepared fresh to order. Available in scheduled rounds announced via LINE Official.</p>
 
-  <div class="photo wide" data-img="images/pasta.jpg" data-label="รายการเมนู Signature Delivery · images/pasta.jpg"></div>
+  <div class="photo wide" data-img="images/pasta.jpg" data-label="ภาพหลัก Signature Delivery · images/pasta.jpg"></div>
 
-  <h2>รายการเมนู · Current Menu</h2>
-  <div class="tickets">
-    <div class="ticket">
-      <span class="no">01</span>
-      <h3>ซุปเห็ดทรัฟเฟิล<span class="tag">Chef's Selection</span></h3>
-      <p class="en" style="margin-bottom:6px">Black Truffle Mushroom Cappuccino</p>
-      <p class="th">ซุปเห็ดเนื้อครีมเข้มข้น เสิร์ฟพร้อม Black Truffle ขูดสด และ Butter Croissant</p>
-    </div>
-    <div class="ticket">
-      <span class="no">02</span>
-      <h3>สปาเก็ตตี้ ไส้กรอกอิตาเลียน<span class="chili">Spicy</span></h3>
-      <p class="en" style="margin-bottom:6px">Italian Sausage &amp; Mushroom</p>
-      <p class="th">ไส้กรอกอิตาเลียน Smoked Bacon เห็ดสด กระเทียม และน้ำมันพริกสูตรเฉพาะ</p>
-    </div>
-    <div class="ticket">
-      <span class="no">03</span>
-      <h3>สปาเก็ตตี้ คาร์โบนาร่า</h3>
-      <p class="en" style="margin-bottom:6px">Carbonara, Roman Style</p>
-      <p class="th">Smoked Bacon ไข่แดงสด ครีมสด และชีส Parmigiano-Reggiano</p>
-    </div>
-    <div class="ticket">
-      <span class="no">04</span>
-      <h3>ชิฟเฟรี ริกาตี ซอสเห็ดพอร์ชินี</h3>
-      <p class="en" style="margin-bottom:6px">Chifferi Rigati, Porcini</p>
-      <p class="th">ซอสครีมเห็ด Porcini เสิร์ฟคู่กับไส้กรอกอิตาเลียนย่าง</p>
-    </div>
-    <div class="ticket">
-      <span class="no">05</span>
-      <h3>สปาเก็ตตี้ โบโลเนสเนื้อวากิว<span class="tag">Chef's Selection</span></h3>
-      <p class="en" style="margin-bottom:6px">Wagyu Bolognese</p>
-      <p class="th">เนื้อวากิวเคี่ยวไฟอ่อนในซอสไวน์แดงจนได้รสชาติเข้มข้นกลมกล่อม</p>
-    </div>
-    <div class="ticket">
-      <span class="no">06</span>
-      <h3>สปาเก็ตตี้ กุ้งซอสล็อบสเตอร์บิสก์</h3>
-      <p class="en" style="margin-bottom:6px">Andaman Shrimp &amp; Lobster Bisque</p>
-      <p class="th">กุ้งอันดามันในซอส Lobster Bisque เข้มข้นและใบโหระพา</p>
-    </div>
-    <div class="ticket">
-      <span class="no">07</span>
-      <h3>สปาเก็ตตี้ กุ้งซอสไวน์ขาว<span class="chili">Spicy</span></h3>
-      <p class="en" style="margin-bottom:6px">Andaman Shrimp, White Wine</p>
-      <p class="th">กุ้งอันดามัน มะเขือเทศ Sun-Dried และซอสไวน์ขาวรสกลมกล่อม</p>
-    </div>
-    <div class="ticket">
-      <span class="no">08</span>
-      <h3>สปาเก็ตตี้ อมาตริเชียนา</h3>
-      <p class="en" style="margin-bottom:6px">Amatriciana</p>
-      <p class="th">Smoked Bacon หอมใหญ่ ซอสมะเขือเทศ และใบโหระพาอิตาเลียน</p>
-    </div>
+  <h2>ผลงานจากครัวของเรา · Culinary Gallery</h2>
+  <p class="en">Selected preparations from our kitchen</p>
+  <div class="gallery-grid">
+    <div class="photo" data-img="images/gallery-1.jpg" data-label="gallery-1.jpg"></div>
+    <div class="photo" data-img="images/gallery-2.jpg" data-label="gallery-2.jpg"></div>
+    <div class="photo" data-img="images/gallery-3.jpg" data-label="gallery-3.jpg"></div>
+    <div class="photo" data-img="images/gallery-4.jpg" data-label="gallery-4.jpg"></div>
+    <div class="photo" data-img="images/gallery-5.jpg" data-label="gallery-5.jpg"></div>
+    <div class="photo" data-img="images/gallery-6.jpg" data-label="gallery-6.jpg"></div>
   </div>
-  <p class="th" style="margin-top:20px">รายการอาหารปรับเปลี่ยนตามวัตถุดิบในแต่ละรอบ สอบถามราคาและรอบการจัดส่งได้ทาง LINE Official</p>
-  <p class="en">Menu offerings rotate by round. Please inquire via LINE Official for pricing and delivery schedules.</p>
+
+  <p class="th" style="margin-top:24px">รายการอาหารปรับเปลี่ยนตามวัตถุดิบคุณภาพในแต่ละรอบ สอบถามรายละเอียดและรอบการจัดส่งได้ทาง LINE Official</p>
+  <p class="en">Offerings rotate by round according to seasonal ingredients. Please inquire via LINE Official for current availability and delivery schedules.</p>
 
   <div class="btns">
-    <a class="btn" href="https://lin.ee/TlC40g7N" target="_blank">สั่งจองผ่าน LINE Official · Order via LINE</a>
+    <a class="btn" href="https://lin.ee/TlC40g7N" target="_blank">สอบถามรอบจัดส่งผ่าน LINE Official · Inquire via LINE</a>
+  </div>
+</section>
+
+<!-- ============ CULINARY SUPPLY (WINE BARS & CAFES) ============ -->
+<section class="page" id="page-supply" hidden>
+  <div class="eyebrow">03 · B2B Culinary Supply</div>
+  <h1>อาหารปรุงสำเร็จระดับเชฟ สำหรับร้านไวน์และคาเฟ่</h1>
+  <p class="en lead">Chef-crafted ready-to-cook culinary supply for wine bars and cafés.</p>
+
+  <p class="th">ออกแบบมาเพื่อร้านไวน์ คาเฟ่ และสถานที่ให้บริการเครื่องดื่มที่ไม่มีเชฟประจำร้าน ช่วยให้ร้านของท่านสามารถเสิร์ฟอาหารคุณภาพระดับไฟน์ไดนิ่งที่มีรสชาติได้มาตรฐานและควบคุมต้นทุนได้แม่นยำในทุกจาน เพียงอุ่นร้อนและจัดตกแต่งลงจานก่อนเสิร์ฟ</p>
+  <p class="en">Designed specifically for wine bars, cafés, and boutique venues without a full-time chef. Serve consistent, fine-dining quality dishes with predictable food cost control—simply reheat, plate, and garnish to serve.</p>
+
+  <div class="photo wide" data-img="images/supply.jpg" data-label="ภาพอาหารพร้อมปรุงสำหรับร้านไวน์และคาเฟ่ · images/supply.jpg"></div>
+
+  <h2>มาตรฐานและเงื่อนไขการให้บริการ · Service Standards &amp; Terms</h2>
+  <div class="tickets">
+    <div class="ticket">
+      <span class="no">01 · Quality &amp; Consistency</span>
+      <h3>ปรุงและควบคุมคุณภาพโดยเชฟ</h3>
+      <p class="th">อาหารทุกจานปรุงและควบคุมมาตรฐานโดยเชฟผู้มีประสบการณ์มากกว่า 30 ปี จัดส่งในรูปแบบพร้อมปรุง เพียงอุ่นร้อนและจัดจาน ช่วยให้รสชาติคงที่และควบคุมต้นทุนได้เท่ากันทุกเสิร์ฟ</p>
+      <p class="en">Every batch is prepared and supervised by a chef with over 30 years of experience, ensuring consistent flavor and exact cost control per portion.</p>
+    </div>
+    <div class="ticket">
+      <span class="no">02 · Ordering &amp; Logistics</span>
+      <h3>ระยะเวลาสั่งล่วงหน้าและการจัดส่ง</h3>
+      <p class="th">กรุณาสั่งผลิตล่วงหน้าอย่างน้อย 2–3 วันก่อนวันจัดส่ง ให้บริการจัดส่งควบคุมอุณหภูมิ (Cold Chain) ในพื้นที่ย่านธุรกิจ (CBD) กรุงเทพมหานคร เพื่อรักษาคุณภาพสูงสุดระหว่างขนส่ง</p>
+      <p class="en">Orders require 2–3 days advance notice. Temperature-controlled delivery is available across Bangkok's central business district (CBD) to preserve peak freshness.</p>
+    </div>
+    <div class="ticket">
+      <span class="no">03 · Packaging &amp; Storage</span>
+      <h3>บรรจุภัณฑ์และการเก็บรักษา</h3>
+      <p class="th">บรรจุภัณฑ์ควบคุมอุณหภูมิ ระบุฉลากวันที่ผลิต วันหมดอายุ วิธีเก็บรักษา และอายุการเก็บ (Shelf Life) แยกตามประเภทอาหารชัดเจน ร้านค้าควรมีตู้แช่แข็งอุณหภูมิประมาณ -18°C เพื่อรองรับการจัดเก็บ</p>
+      <p class="en">Temperature-controlled packaging clearly labeled with production date, expiry, storage instructions, and shelf life. Requires commercial freezer storage at approximately -18°C.</p>
+    </div>
+  </div>
+
+  <div class="btns">
+    <a class="btn" href="https://lin.ee/TlC40g7N" target="_blank">ติดต่อขอรับรายละเอียดสำหรับร้านค้า · Partner Inquiry via LINE</a>
   </div>
 </section>
 
 <!-- ============ ADVISORY ============ -->
 <section class="page" id="page-advisory" hidden>
-  <div class="eyebrow">03 · Culinary Advisory</div>
+  <div class="eyebrow">04 · Culinary Advisory</div>
   <h1>มุมมองจากเชฟผู้ปฏิบัติงานจริง เพื่อยกระดับครัวของท่าน</h1>
   <p class="en lead">A working chef's perspective for your culinary operations.</p>
 
@@ -351,14 +358,14 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;text-align:center;fo
 
 <!-- ============ ABOUT ============ -->
 <section class="page" id="page-about" hidden>
-  <div class="eyebrow">Chef · เชฟเปี๊ยก สง่า จันทร์จวง</div>
+  <div class="eyebrow">Chef · เชฟเปี๊ยก สง่า จันท์รัตนะเมธากร</div>
   <h1>ความสะอาดและความใส่ใจ คือความปลอดภัยต่อสุขภาพ</h1>
   <p class="en lead">Cleanliness and meticulous care are the foundation of your well-being.</p>
 
-  <p class="th">เชฟเปี๊ยกสั่งสมประสบการณ์ในสายงานครัวมากว่า 30 ปี และก่อตั้ง Bliss ในกรุงเทพมหานครตั้งแต่ปี 2007 โดยยึดมั่นว่าความสะอาดและความใส่ใจคือความปลอดภัยต่อสุขภาพของผู้รับประทานอาหาร ซึ่งเป็นหัวใจหลักของการทำงานในทุกขั้นตอน ตั้งแต่การคัดเลือกวัตถุดิบ การจัดเตรียม ไปจนถึงการปรุงสดทุกจานด้วยตนเอง</p>
-  <p class="en">With over 30 years of culinary experience, Chef Piak established Bliss in Bangkok in 2007. Guided by the conviction that cleanliness and meticulous care are essential to health and safety, this principle remains the core of every stage—from ingredient selection and preparation to personally cooking each dish.</p>
+  <p class="th">เชฟเปี๊ยก สง่า จันท์รัตนะเมธากร สั่งสมประสบการณ์ในสายงานครัวมากว่า 30 ปี และก่อตั้ง Bliss ในกรุงเทพมหานครตั้งแต่ปี 2007 โดยยึดมั่นว่าความสะอาดและความใส่ใจคือความปลอดภัยต่อสุขภาพของผู้รับประทานอาหาร ซึ่งเป็นหัวใจหลักของการทำงานในทุกขั้นตอน ตั้งแต่การคัดเลือกวัตถุดิบ การจัดเตรียม ไปจนถึงการปรุงสดทุกจานด้วยตนเอง</p>
+  <p class="en">With over 30 years of culinary experience, Chef Piak Sanga Chanrattanameethakorn established Bliss in Bangkok in 2007. Guided by the conviction that cleanliness and meticulous care are essential to health and safety, this principle remains the core of every stage—from ingredient selection and preparation to personally cooking each dish.</p>
 
-  <div class="photo wide" data-img="images/chef.jpg" data-label="เชฟเปี๊ยก · images/chef.jpg"></div>
+  <div class="photo wide" data-img="images/chef.jpg" data-label="เชฟเปี๊ยก สง่า จันท์รัตนะเมธากร · images/chef.jpg"></div>
 
   <h2>หัวใจหลักของครัว · Chef's Philosophy</h2>
   <div class="tickets">
@@ -386,7 +393,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;text-align:center;fo
   <ul class="dots">
     <li><span class="th">ปี 2007 · ก่อตั้งครัว Bliss ในกรุงเทพมหานคร</span> <span class="en">Bliss established in Bangkok</span></li>
     <li><span class="th">กว่า 18 ปีของการให้บริการในย่านธุรกิจใจกลางเมือง โดยได้รับความไว้วางใจและการบอกต่อจากลูกค้าอย่างต่อเนื่อง</span> <span class="en">Over 18 years serving clients in Bangkok's central district through trust and personal recommendation</span></li>
-    <li><span class="th">ปัจจุบัน · ให้บริการ Private Dining, Signature Delivery และ Culinary Advisory</span> <span class="en">Today · Dedicated to Private Dining, Signature Delivery, and Culinary Advisory</span></li>
+    <li><span class="th">ปัจจุบัน · ให้บริการ Private Dining, Signature Delivery, B2B Culinary Supply และ Culinary Advisory</span> <span class="en">Today · Dedicated to Private Dining, Signature Delivery, B2B Culinary Supply, and Culinary Advisory</span></li>
   </ul>
 </section>
 
@@ -414,9 +421,9 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;text-align:center;fo
       <ul class="dots"><li>วันที่จัดงาน จำนวนแขก โอกาส และสถานที่</li><li>Date, guest count, occasion, and venue</li></ul>
     </div>
     <div>
-      <h3>สำหรับบริการ Delivery</h3>
-      <p class="en">For Signature Delivery</p>
-      <ul class="dots"><li>รายการอาหารที่สนใจ และสถานที่จัดส่ง</li><li>Selected dishes and delivery address</li></ul>
+      <h3>สำหรับบริการ Delivery &amp; Supply</h3>
+      <p class="en">For Delivery &amp; Wine Bar / Café Supply</p>
+      <ul class="dots"><li>รอบการจัดส่งที่สนใจ หรือข้อมูลร้านค้าและสถานที่จัดส่ง</li><li>Desired delivery round or venue details and address</li></ul>
     </div>
     <div>
       <h3>สำหรับบริการ Advisory</h3>
@@ -424,8 +431,8 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;text-align:center;fo
       <ul class="dots"><li>ข้อมูลธุรกิจและโจทย์ที่ต้องการรับคำปรึกษาโดยสังเขป</li><li>A brief summary of your business and objectives</li></ul>
     </div>
   </div>
-  <p class="th" style="margin-top:28px">พื้นที่ให้บริการ: กรุงเทพมหานคร และปริมณฑล</p>
-  <p class="en">Service Area: Bangkok and vicinity</p>
+  <p class="th" style="margin-top:28px">พื้นที่ให้บริการ: กรุงเทพมหานคร (บริการจัดส่งสินค้าควบคุมอุณหภูมิในย่านธุรกิจ/CBD)</p>
+  <p class="en">Service Area: Bangkok (Temperature-controlled B2B delivery within CBD areas)</p>
 </section>
 
 </main>
